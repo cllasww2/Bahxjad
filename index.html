@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Game Hub</title>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+body{
+    margin:0;
+    font-family:-apple-system, sans-serif;
+    background: linear-gradient(135deg,#141e30,#243b55);
+    color:white;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* UI */
+.panel{
+    position:relative;
+    z-index:2;
+    width:85%;
+    max-width:340px;
+    margin:40px auto;
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:18px;
+    backdrop-filter: blur(10px);
+}
+
+label{
+    font-size:14px;
+    display:block;
+    margin-top:10px;
+}
+
+select, input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:10px;
+    border:none;
+}
+
+/* ปุ่ม */
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+    color:white;
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+}
+
+/* 🎯 Crosshair container */
+#crosshair{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+    z-index:1;
+}
+
+/* + style */
+.plus::before,
+.plus::after{
+    content:"";
+    position:absolute;
+    background:var(--color, white);
+}
+
+.plus::before{
+    width:var(--size,20px);
+    height:var(--thickness,2px);
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+.plus::after{
+    width:var(--thickness,2px);
+    height:var(--size,20px);
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* circle style */
+.circle{
+    width:var(--size,20px);
+    height:var(--size,20px);
+    border:var(--thickness,2px) solid var(--color, white);
+    border-radius:50%;
+}
+
+/* center dot */
+.dot{
+    position:fixed;
+    top:50%;
+    left:50%;
+    width:4px;
+    height:4px;
+    background:red;
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+    z-index:1;
+}
+</style>
+</head>
+
+<body>
+
+<div id="crosshair" class="plus"></div>
+<div class="dot"></div>
+
+<div class="panel">
+    <h2>🎮 Crosshair Settings</h2>
+
+    <label>รูปแบบเป้า</label>
+    <select id="type" onchange="update()">
+        <option value="plus">+</option>
+        <option value="circle">วงกลม</option>
+    </select>
+
+    <label>สีเป้า</label>
+    <input type="color" id="color" value="#ffffff" onchange="update()">
+
+    <label>ขนาด</label>
+    <input type="range" id="size" min="10" max="80" value="25" onchange="update()">
+
+    <label>ความหนาเส้น</label>
+    <input type="range" id="thickness" min="1" max="8" value="2" onchange="update()">
+
+    <button onclick="openFF()">เข้า Free Fire MAX</button>
+</div>
+
+<script>
+
+function update(){
+    let type = document.getElementById("type").value;
+    let color = document.getElementById("color").value;
+    let size = document.getElementById("size").value + "px";
+    let thickness = document.getElementById("thickness").value + "px";
+
+    let cross = document.getElementById("crosshair");
+
+    cross.className = type;
+    cross.style.setProperty("--color", color);
+    cross.style.setProperty("--size", size);
+    cross.style.setProperty("--thickness", thickness);
+}
+
+function openFF(){
+    window.location.href = "freefiremax://";
+
+    setTimeout(() => {
+        window.location.href =
+        "https://apps.apple.com/app/free-fire-max/id1480516829";
+    }, 1200);
+}
+
+// init
+update();
+
+</script>
+
+</body>
+</html>
