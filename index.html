@@ -10,8 +10,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Game Hub">
 
-<link rel="manifest" href="manifest.json">
-
 <style>
 body{
     margin:0;
@@ -35,7 +33,11 @@ body{
     backdrop-filter: blur(10px);
 }
 
-label{ font-size:13px; display:block; margin-top:10px; }
+label{
+    font-size:13px;
+    display:block;
+    margin-top:10px;
+}
 
 select, input{
     width:100%;
@@ -60,16 +62,19 @@ button{
 .ffmax{ background:linear-gradient(45deg,#ff416c,#ff4b2b); }
 .ff{ background:linear-gradient(45deg,#f59e0b,#ef4444); }
 
-/* crosshair */
+/* CROSSHAIR */
 #crosshair{
     position:fixed;
     top:50%;
     left:50%;
     transform:translate(-50%,-50%);
     pointer-events:none;
-    z-index:1;
+    z-index:10;
+    width:80px;
+    height:80px;
 }
 
+/* + style */
 .plus::before,
 .plus::after{
     content:"";
@@ -93,13 +98,19 @@ button{
     transform:translate(-50%,-50%);
 }
 
+/* circle */
 .circle{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
     width:var(--size,20px);
     height:var(--size,20px);
     border:var(--thickness,2px) solid var(--color, white);
     border-radius:50%;
 }
 
+/* center dot */
 .dot{
     position:fixed;
     top:50%;
@@ -109,7 +120,7 @@ button{
     background:red;
     border-radius:50%;
     transform:translate(-50%,-50%);
-    z-index:1;
+    z-index:5;
 }
 </style>
 </head>
@@ -143,12 +154,19 @@ button{
 
 <script>
 
-// load saved settings
+// load settings
 function load(){
-    if(localStorage.getItem("type")) document.getElementById("type").value = localStorage.getItem("type");
-    if(localStorage.getItem("color")) document.getElementById("color").value = localStorage.getItem("color");
-    if(localStorage.getItem("size")) document.getElementById("size").value = localStorage.getItem("size");
-    if(localStorage.getItem("thickness")) document.getElementById("thickness").value = localStorage.getItem("thickness");
+    if(localStorage.getItem("type"))
+        document.getElementById("type").value = localStorage.getItem("type");
+
+    if(localStorage.getItem("color"))
+        document.getElementById("color").value = localStorage.getItem("color");
+
+    if(localStorage.getItem("size"))
+        document.getElementById("size").value = localStorage.getItem("size");
+
+    if(localStorage.getItem("thickness"))
+        document.getElementById("thickness").value = localStorage.getItem("thickness");
 }
 
 function update(){
@@ -160,12 +178,12 @@ function update(){
     let cross = document.getElementById("crosshair");
 
     cross.className = type;
+
     cross.style.setProperty("--color", color);
     cross.style.setProperty("--size", size);
     cross.style.setProperty("--thickness", thickness);
 
-    // save
-    localStorage.setItem("type", document.getElementById("type").value);
+    localStorage.setItem("type", type);
     localStorage.setItem("color", color);
     localStorage.setItem("size", document.getElementById("size").value);
     localStorage.setItem("thickness", document.getElementById("thickness").value);
