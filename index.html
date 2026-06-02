@@ -4,39 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Game Hub</title>
+<title>Game Hub Pro</title>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Game Hub">
+
+<link rel="manifest" href="manifest.json">
 
 <style>
 body{
     margin:0;
     font-family:-apple-system, sans-serif;
-    background: linear-gradient(135deg,#141e30,#243b55);
+    background: linear-gradient(135deg,#0f172a,#1e293b);
     color:white;
     height:100vh;
     overflow:hidden;
 }
 
-/* UI */
+/* panel */
 .panel{
     position:relative;
     z-index:2;
     width:85%;
     max-width:340px;
-    margin:40px auto;
+    margin:30px auto;
     background:rgba(255,255,255,0.08);
     padding:20px;
     border-radius:18px;
     backdrop-filter: blur(10px);
 }
 
-label{
-    font-size:14px;
-    display:block;
-    margin-top:10px;
-}
+label{ font-size:13px; display:block; margin-top:10px; }
 
 select, input{
     width:100%;
@@ -46,20 +45,22 @@ select, input{
     border:none;
 }
 
-/* ปุ่ม */
+/* buttons */
 button{
     width:100%;
     padding:14px;
-    margin-top:15px;
+    margin-top:10px;
     border:none;
     border-radius:12px;
-    font-size:16px;
+    font-size:15px;
     font-weight:bold;
     color:white;
-    background:linear-gradient(45deg,#ff416c,#ff4b2b);
 }
 
-/* 🎯 Crosshair container */
+.ffmax{ background:linear-gradient(45deg,#ff416c,#ff4b2b); }
+.ff{ background:linear-gradient(45deg,#f59e0b,#ef4444); }
+
+/* crosshair */
 #crosshair{
     position:fixed;
     top:50%;
@@ -69,7 +70,6 @@ button{
     z-index:1;
 }
 
-/* + style */
 .plus::before,
 .plus::after{
     content:"";
@@ -93,7 +93,6 @@ button{
     transform:translate(-50%,-50%);
 }
 
-/* circle style */
 .circle{
     width:var(--size,20px);
     height:var(--size,20px);
@@ -101,7 +100,6 @@ button{
     border-radius:50%;
 }
 
-/* center dot */
 .dot{
     position:fixed;
     top:50%;
@@ -122,7 +120,7 @@ button{
 <div class="dot"></div>
 
 <div class="panel">
-    <h2>🎮 Crosshair Settings</h2>
+    <h2>🎮 Game Hub Pro</h2>
 
     <label>รูปแบบเป้า</label>
     <select id="type" onchange="update()">
@@ -136,13 +134,22 @@ button{
     <label>ขนาด</label>
     <input type="range" id="size" min="10" max="80" value="25" onchange="update()">
 
-    <label>ความหนาเส้น</label>
+    <label>ความหนา</label>
     <input type="range" id="thickness" min="1" max="8" value="2" onchange="update()">
 
-    <button onclick="openFF()">เข้า Free Fire MAX</button>
+    <button class="ffmax" onclick="openFFMAX()">🎮 Free Fire MAX</button>
+    <button class="ff" onclick="openFF()">🔥 Free Fire</button>
 </div>
 
 <script>
+
+// load saved settings
+function load(){
+    if(localStorage.getItem("type")) document.getElementById("type").value = localStorage.getItem("type");
+    if(localStorage.getItem("color")) document.getElementById("color").value = localStorage.getItem("color");
+    if(localStorage.getItem("size")) document.getElementById("size").value = localStorage.getItem("size");
+    if(localStorage.getItem("thickness")) document.getElementById("thickness").value = localStorage.getItem("thickness");
+}
 
 function update(){
     let type = document.getElementById("type").value;
@@ -156,18 +163,31 @@ function update(){
     cross.style.setProperty("--color", color);
     cross.style.setProperty("--size", size);
     cross.style.setProperty("--thickness", thickness);
+
+    // save
+    localStorage.setItem("type", document.getElementById("type").value);
+    localStorage.setItem("color", color);
+    localStorage.setItem("size", document.getElementById("size").value);
+    localStorage.setItem("thickness", document.getElementById("thickness").value);
+}
+
+function openFFMAX(){
+    window.location.href = "freefiremax://";
+
+    setTimeout(()=>{
+        window.location.href = "https://apps.apple.com/app/free-fire-max/id1480516829";
+    },1200);
 }
 
 function openFF(){
-    window.location.href = "freefiremax://";
+    window.location.href = "freefire://";
 
-    setTimeout(() => {
-        window.location.href =
-        "https://apps.apple.com/app/free-fire-max/id1480516829";
-    }, 1200);
+    setTimeout(()=>{
+        window.location.href = "https://apps.apple.com/app/free-fire/id1300146617";
+    },1200);
 }
 
-// init
+load();
 update();
 
 </script>
